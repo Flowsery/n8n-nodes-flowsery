@@ -1,6 +1,6 @@
 import type { INodeProperties } from 'n8n-workflow';
 
-import { dateWindowFields, unwrapData, websiteSelect } from './shared';
+import { dateWindowFields, reportFilters, unwrapData, websiteSelect } from './shared';
 
 const bodyString = (property: string) => ({
 	send: { type: 'body' as const, property, value: '={{ $value || undefined }}' },
@@ -70,7 +70,7 @@ export const goalProperties: INodeProperties[] = [
 		displayOptions: { show: { resource: ['goal'], operation: ['track'] } },
 		routing: bodyString('websiteId'),
 	},
-	...dateWindowFields.map((field) => ({
+	...[...dateWindowFields, reportFilters].map((field) => ({
 		...field,
 		displayOptions: { show: { resource: ['goal'], operation: ['getAll'] } },
 	})),
@@ -166,7 +166,7 @@ export const paymentProperties: INodeProperties[] = [
 				name: 'currency',
 				type: 'string',
 				default: '',
-				description: 'ISO 4217 code such as USD, defaults to the website currency',
+				description: 'ISO 4217 code such as EUR, defaults to USD',
 				routing: bodyString('currency'),
 			},
 			{
@@ -221,7 +221,8 @@ export const paymentProperties: INodeProperties[] = [
 				name: 'transactionId',
 				type: 'string',
 				default: '',
-				description: 'Your invoice, charge or order number, used to deduplicate',
+				description:
+					'Your invoice, charge or order number. Needed to delete the payment later. Sending one that was already recorded fails with a 409 error.',
 				routing: bodyString('transactionId'),
 			},
 		],

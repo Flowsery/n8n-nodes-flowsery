@@ -69,7 +69,7 @@ export const issueProperties: INodeProperties[] = [
 		displayName: 'Limit',
 		name: 'limit',
 		type: 'number',
-		typeOptions: { minValue: 1 },
+		typeOptions: { minValue: 1, maxValue: 1000 },
 		default: 50,
 		displayOptions: { show: { resource: ['issue'], operation: ['getAll'] } },
 		description: 'Max number of results to return',

@@ -1,11 +1,11 @@
 import type { INodeProperties } from 'n8n-workflow';
 
-import { dateWindowFields, unwrapData, websiteSelect } from './shared';
+import { dateWindowFields, reportFilters, unwrapData, websiteSelect } from './shared';
 
 const onlyAnalytics = { resource: ['analytics'] };
 
 const windowed = (operations: string[]): INodeProperties[] =>
-	[websiteSelect, ...dateWindowFields].map((field) => ({
+	[websiteSelect, ...dateWindowFields, reportFilters].map((field) => ({
 		...field,
 		displayOptions: { show: { resource: ['analytics'], operation: operations } },
 	}));
@@ -108,7 +108,7 @@ export const analyticsProperties: INodeProperties[] = [
 		displayName: 'Limit',
 		name: 'limit',
 		type: 'number',
-		typeOptions: { minValue: 1 },
+		typeOptions: { minValue: 1, maxValue: 1000 },
 		default: 50,
 		displayOptions: { show: { resource: ['analytics'], operation: ['getBreakdown', 'getTimeseries'] } },
 		description: 'Max number of results to return',
