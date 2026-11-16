@@ -75,6 +75,26 @@ export const goalProperties: INodeProperties[] = [
 		displayOptions: { show: { resource: ['goal'], operation: ['getAll'] } },
 	})),
 	{
+		displayName: 'Limit',
+		name: 'limit',
+		type: 'number',
+		typeOptions: { minValue: 1, maxValue: 1000 },
+		default: 50,
+		displayOptions: { show: { resource: ['goal'], operation: ['getAll'] } },
+		description: 'Max number of results to return',
+		routing: { send: { type: 'query', property: 'limit' } },
+	},
+	{
+		displayName: 'Offset',
+		name: 'offset',
+		type: 'number',
+		typeOptions: { minValue: 0 },
+		default: 0,
+		displayOptions: { show: { resource: ['goal'], operation: ['getAll'] } },
+		description: 'Number of results to skip before returning results, for paging past the limit',
+		routing: { send: { type: 'query', property: 'offset' } },
+	},
+	{
 		displayName: 'Additional Fields',
 		name: 'additionalFields',
 		type: 'collection',
@@ -178,6 +198,15 @@ export const paymentProperties: INodeProperties[] = [
 				routing: bodyString('email'),
 			},
 			{
+				displayName: 'Customer IP',
+				name: 'customerIp',
+				type: 'string',
+				default: '',
+				description:
+					"The buyer's IP address at checkout, for a server-side call that cannot match the payment to a visitor. Flowsery keeps only the country it resolves from it.",
+				routing: bodyString('customerIp'),
+			},
+			{
 				displayName: 'Customer Name',
 				name: 'name',
 				type: 'string',
@@ -190,6 +219,15 @@ export const paymentProperties: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				routing: bodyString('customerId'),
+			},
+			{
+				displayName: 'Customer User Agent',
+				name: 'customerUserAgent',
+				type: 'string',
+				default: '',
+				description:
+					"The buyer's User-Agent at checkout, up to 1024 characters, for the same case. Flowsery keeps the browser, OS and device it resolves from it.",
+				routing: bodyString('customerUserAgent'),
 			},
 			{
 				displayName: 'Paid At',
@@ -216,6 +254,14 @@ export const paymentProperties: INodeProperties[] = [
 				routing: { send: { type: 'body', property: 'isRenewal' } },
 			},
 			...attribution,
+			{
+				displayName: 'Timezone',
+				name: 'timezone',
+				type: 'string',
+				default: '',
+				description: "The buyer's IANA timezone, such as Europe/Berlin. Helps place them in a country when the call comes from a server.",
+				routing: bodyString('timezone'),
+			},
 			{
 				displayName: 'Transaction Reference',
 				name: 'transactionId',

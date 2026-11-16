@@ -114,4 +114,14 @@ export const analyticsProperties: INodeProperties[] = [
 		description: 'Max number of results to return',
 		routing: { send: { type: 'query', property: 'limit' } },
 	},
+	{
+		displayName: 'Offset',
+		name: 'offset',
+		type: 'number',
+		typeOptions: { minValue: 0 },
+		default: 0,
+		displayOptions: { show: { resource: ['analytics'], operation: ['getBreakdown', 'getTimeseries'] } },
+		description: 'Number of results to skip before returning results, for paging past the limit',
+		routing: { send: { type: 'query', property: 'offset' } },
+	},
 ];

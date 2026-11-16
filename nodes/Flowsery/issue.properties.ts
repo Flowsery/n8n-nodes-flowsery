@@ -76,6 +76,16 @@ export const issueProperties: INodeProperties[] = [
 		routing: { send: { type: 'query', property: 'limit' } },
 	},
 	{
+		displayName: 'Offset',
+		name: 'offset',
+		type: 'number',
+		typeOptions: { minValue: 0 },
+		default: 0,
+		displayOptions: { show: { resource: ['issue'], operation: ['getAll'] } },
+		description: 'Number of results to skip before returning results, for paging past the limit',
+		routing: { send: { type: 'query', property: 'offset' } },
+	},
+	{
 		displayName: 'Filters',
 		name: 'filters',
 		type: 'collection',
