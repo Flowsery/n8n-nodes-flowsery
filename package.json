@@ -3,6 +3,7 @@
   "version": "0.3.0",
   "description": "n8n community node for Flowsery: web analytics, AI-detected issues, goals and revenue tracking",
   "license": "MIT",
+  "packageManager": "pnpm@12.26.0",
   "homepage": "https://flowsery.com",
   "keywords": [
     "n8n-community-node-package",
