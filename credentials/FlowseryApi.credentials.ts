@@ -24,7 +24,7 @@ export class FlowseryApi implements ICredentialType {
 			required: true,
 			default: '',
 			description:
-				'A workspace token from flowsery.com/api-tokens (starts with flow_ws_) or a single-website key from Settings > API (starts with flow_)',
+				'An API token from flowsery.com/api-tokens (starts with flow_ws_, covers every website in one account) or a single-website key from Settings > API (starts with flow_)',
 		},
 	];
 
