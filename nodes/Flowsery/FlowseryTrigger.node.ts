@@ -50,7 +50,7 @@ export class FlowseryTrigger implements INodeType {
 				typeOptions: { loadOptionsMethod: 'getWebsites' },
 				default: '',
 				description:
-					'Required with a workspace token, implied by a single-website key. Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
+					'Required with an API token, implied by a single-website key. Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
 			},
 			{
 				displayName: 'Severity',
