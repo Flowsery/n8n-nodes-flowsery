@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1
+
+- The credential help says that an API token covers every website in one account.
+
 ## 0.3.0
 
 - Track Payment takes Customer IP and Customer User Agent, the buyer's IP and User-Agent at checkout for a server-side call that cannot match the payment to a visitor. Flowsery keeps only the country, browser, OS and device it resolves from them.
